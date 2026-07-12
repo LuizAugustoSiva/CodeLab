@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Projeto 1</title>
+    <style>
+        .character-grid {
+            display: grid; /* Ativa o modo de tabela automática */
+            grid-template-columns: repeat(6, 1fr); /* Cria 6 colunas de tamanhos iguais */
+            gap: 10px; /* Cria um espaço de 10px entre os quadradinhos */
+            width: 100%; /* Faz a tabela ocupar toda a largura disponível */
+            max-width: 600px; /* Limita o tamanho máximo da tabela na tela */
+        }
+
+        /* Estilo de cada quadradinho de imagem */
+        .char-thumb {
+            width: 100%; /* Força a imagem a preencher sua célula */
+            aspect-ratio: 1; /* Garante que a imagem seja um quadrado perfeito (1:1) */
+            object-fit: cover; /* Corta a imagem sem distorcer se ela for esticada */
+            border: 2px solid #555; /* Cria uma bordinha cinza padrão de jogo */
+            cursor: pointer; /* Muda o mouse para a mãozinha de clique */
+            transition: transform 0.2s; /* Deixa o efeito de passar o mouse suave */
+        }
+
+        /* Efeito visual de seleção ao passar o mouse */
+        .char-thumb:hover {
+            border-color: #ffcc00; /* Muda a borda para amarelo/laranja ao focar */
+            transform: scale(1.05); /* Dá um leve zoom no quadradinho focado */
+        }
+    </style>
+</head>
+<body>
+
+    <div>
+        <center><h2>Menu de Personagens</h2></center>
+    </div>
+    
+    <div class="character-grid" id="grade">
+        
+        
+    </div>
+    
+    <!-- Conecta o seu arquivo de lógica ao HTML -->
+    <script src="api.js"></script>
+</body>
+</html>
