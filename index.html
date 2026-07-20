@@ -4,39 +4,34 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Projeto 1</title>
-    <!-- Conecta o arquivo de estilos externo -->
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
+    <!-- VÍDEO DE BACKGROUND -->
+    <video autoplay muted loop playsinline id="video-fundo">
+        <source src="fotos/bg-video.mp4" type="video/mp4">
+        Seu navegador não suporta vídeos em HTML5.
+    </video>
+
     <main>
-        <h1 style="text-align: center; margin-bottom: 20px;">Menu de Personagens</h1>
+        <h1 class="titulo-harry"style="text-align: center; margin-bottom: 20px;">Almanaque de Hogwarts</h1>
 
-        <!-- Essa div segura a grade e o painel lado a lado -->
         <div class="tela-jogo">
-
-            <!-- Sua grade de seleção que o JavaScript preenche -->
             <div class="character-grid" id="grade"></div>
 
-            <!-- O painel lateral com as duas imagens e atributos -->
             <div class="painel-selecao">
-                <!-- Título genérico inicial -->
-                <h2 id="nome-selecionado">SELECIONE SEU LUTADOR</h2>
+                <h2 class="titulo-harry" id="nome-selecionado">SELECIONE SEU BRUXO</h2>
 
-                <!-- Caixa que segura as duas imagens -->
                 <div class="imagens-painel" id="bloco-imagens">
-                    <!-- No início, APENAS o brasão geral de Hogwarts existe aqui -->
                     <img id="logo-casa" src="fotos/default-casa.png" alt="Logo da casa">
                 </div>
                 
-                <!-- A lista onde o JavaScript vai injetar os atributos -->
                 <ul id="atributos-selecionados"></ul>
             </div>
-
         </div>
     </main>
     
-    <!-- Conecta o seu arquivo de lógica ao HTML -->
     <script src="api.js"></script>
 </body>
 </html>

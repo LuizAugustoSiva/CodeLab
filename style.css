@@ -1,3 +1,21 @@
+/* FIXA O VÍDEO NO FUNDO DE TUDO */
+#video-fundo {
+    position: fixed;
+    right: 0;
+    bottom: 0;
+    min-width: 100%;
+    min-height: 100%;
+    z-index: -1; /* Garante que fique atrás de todos os elementos */
+    object-fit: cover; /* Cobre a tela inteira sem esticar */
+    filter: brightness(0.6); /* Escurece um pouco o vídeo para destacar o site */
+}
+
+/* Deixa os títulos claros para contrastar com o vídeo */
+h1, h2, #atributos-selecionados {
+    color: #ffffff;
+    text-shadow: 2px 2px 4px #000000; /* Sombra no texto para facilitar leitura */
+}
+
 /* Configuração da grade de miniaturas */
 .character-grid {
     display: grid;
@@ -15,6 +33,7 @@
     border: 2px solid #555;
     cursor: pointer;
     transition: transform 0.2s;
+    background-color: #000;
 }
 
 /* Efeito visual ao passar o mouse */
@@ -27,7 +46,7 @@
 .tela-jogo {
     display: flex;
     justify-content: space-between;
-    align-items: flex-start; /* Alinha os blocos pelo topo */
+    align-items: flex-start;
     gap: 40px;
     padding: 0 20px;
     width: 100%;
@@ -40,6 +59,9 @@
     flex-direction: column;
     align-items: center;
     text-align: center;
+    background: rgba(0, 0, 0, 0.4); /* Fundo translúcido escuro no painel */
+    padding: 20px;
+    border-radius: 12px;
 }
 
 /* Remove espaço acima do título */
@@ -53,11 +75,11 @@
 .imagens-painel {
     display: flex;
     justify-content: center;
-    gap: 15px; /* Espaço entre a foto e o brasão */
+    gap: 15px;
     margin-bottom: 15px;
 }
 
-/* Novo tamanho reduzido para as duas imagens caberem juntas */
+/* Tamanho das imagens do painel */
 #foto-selecionada, #logo-casa {
     width: 150px;
     height: 210px;
@@ -66,17 +88,9 @@
     border-radius: 8px;
 }
 
-/* Garante que o brasão mostre o escudo inteiro sem cortar */
 #logo-casa {
     object-fit: contain;
-    background-color: #f5f5f5; /* Fundo leve para destacar brasões transparentes */
-}
-
-/* Ajuste específico para a silhueta inicial */
-#foto-selecionada[src="fotos/silhueta.png"] {
-    object-fit: contain !important;
-    opacity: 0.5;
-    border: none;
+    background-color: rgba(255, 255, 255, 0.8);
 }
 
 /* Formatação da lista de atributos */
@@ -87,4 +101,15 @@
     font-size: 18px;
     text-align: left;
     line-height: 1.6;
+}
+
+@font-face {
+  font-family: 'HarryPotterFont';
+  src: url('HARRYP__.TTF');
+}
+
+/* Aplica a fonte em uma classe específica */
+.titulo-harry {
+  font-family: 'HarryPotterFont', sans-serif;
+  font-size: 3rem;
 }
