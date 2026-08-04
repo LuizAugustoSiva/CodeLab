@@ -1,8 +1,10 @@
+// URL da API de personagens de Harry Potter 
 const urlHP = 'https://hp-api.onrender.com/api/characters';
 
 fetch(urlHP)
     .then(res => res.json())
     .then(personagens => {
+
         const caixaDaGrade = document.getElementById('grade');
         const personagensComFoto = personagens.filter(p => p.image !== "");
 
@@ -21,11 +23,11 @@ fetch(urlHP)
                 // Tenta buscar a foto grande na tela.
                 let fotoGrande = document.getElementById('foto-selecionada');
 
-                // Se ela NÃO existir (primeiro clique), o JS cria ela dinamicamente.
+                
                 if (!fotoGrande) {
                     fotoGrande = document.createElement('img');
                     fotoGrande.id = 'foto-selecionada';
-                    // Insere a foto antes do brasão para ela ficar na esquerda (marcação amarela).
+                    
                     blocoImagens.insertBefore(fotoGrande, logoCasa);
                 }
 
